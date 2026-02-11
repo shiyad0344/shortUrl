@@ -1,8 +1,7 @@
 import express from 'express';
 import { connectDB } from './DB/mongodb.js';
-import { createShortUrl } from './controller/url.controller.js';
-import { redirect } from './controller/url.controller.js';
 import dotenv from 'dotenv';
+import router from './routes/url.route.js';
 
 dotenv.config();
 
@@ -18,10 +17,7 @@ app.get('/',(req,res)=>{
     res.send('Hi from server')
 })
 
-
-app.post('/',createShortUrl);
-
-app.get('/:shortCode', redirect);
+app.use('/',router);
 
 
 app.listen(PORT,()=>{
