@@ -2,6 +2,9 @@ import express from 'express';
 import { connectDB } from './DB/mongodb.js';
 import { createShortUrl } from './controller/url.controller.js';
 import { redirect } from './controller/url.controller.js';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 connectDB();
 
